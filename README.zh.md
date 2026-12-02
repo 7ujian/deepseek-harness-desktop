@@ -38,7 +38,7 @@
 
 完整版本历史见 [Releases](https://github.com/7ujian/deepseek-harness-desktop/releases) 页。
 
-Linux AppImage 运行需要 FUSE 2（例如 Debian/Ubuntu 上的 `libfuse2`），也可以用 `--appimage-extract-and-run` 启动。macOS Intel（x64）要等 harness 的原生依赖完成 x64 构建后再补上；不支持 Windows ARM64。
+Linux AppImage 运行需要 FUSE 2（例如 Debian/Ubuntu 上的 `libfuse2`），也可以用 `--appimage-extract-and-run` 启动。没有 root 时，AppImage 也可以按目录安装：先用 `--appimage-extract` 解开一次，把得到的 `squashfs-root` 移到固定位置（例如 `~/.local/opt/deepseek-harness`），再写一个 `~/.local/share/applications/deepseek-harness.desktop` 启动器，让 `Exec` 指向解包出的 `AppRun`。启动器图标建议按主题名引用——把自带的 `usr/share/icons/hicolor/*/apps/deepseek-harness.png` 装进 `~/.local/share/icons/hicolor/`，并写 `Icon=deepseek-harness`；GNOME Shell 会按路径缓存图标，按主题名引用才能让启动器和任务栏图标在升级后保持最新。macOS Intel（x64）要等 harness 的原生依赖完成 x64 构建后再补上；不支持 Windows ARM64。
 
 ## 为什么存在这个项目
 

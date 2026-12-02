@@ -38,7 +38,7 @@ Installers use fixed filenames, so these one-click links always fetch the latest
 
 The [Releases](https://github.com/7ujian/deepseek-harness-desktop/releases) page keeps the full version history.
 
-Linux AppImages need FUSE 2 (for example `libfuse2` on Debian/Ubuntu) to run, or can be started with `--appimage-extract-and-run`. macOS Intel (x64) is deferred until the harness's native dependencies are built for x64; Windows ARM64 is not supported.
+Linux AppImages need FUSE 2 (for example `libfuse2` on Debian/Ubuntu) to run, or can be started with `--appimage-extract-and-run`. Without root, an AppImage also installs as a plain directory: run it once with `--appimage-extract`, move the resulting `squashfs-root` to a stable location (for example `~/.local/opt/deepseek-harness`), and write a `~/.local/share/applications/deepseek-harness.desktop` launcher whose `Exec` points at the extracted `AppRun`. Reference the launcher icon by theme name — install the bundled `usr/share/icons/hicolor/*/apps/deepseek-harness.png` tree into `~/.local/share/icons/hicolor/` and set `Icon=deepseek-harness`; GNOME Shell caches path-based icons, so a themed reference keeps the launcher and taskbar icon current across updates. macOS Intel (x64) is deferred until the harness's native dependencies are built for x64; Windows ARM64 is not supported.
 
 ## Why this project exists
 
